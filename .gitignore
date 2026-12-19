@@ -1,0 +1,6 @@
+/localshell
+/dist/
+*.test
+*.out
+.idea/
+.vscode/
