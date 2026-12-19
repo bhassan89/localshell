@@ -211,3 +211,15 @@ func TestDecideRebinding(t *testing.T) {
 		}
 	}
 }
+
+func TestNeverAllowedEmbeddedIPv4Forms(t *testing.T) {
+	for _, s := range []string{"::7f00:1", "::127.0.0.1", "::169.254.169.254", "2002:7f00:1::1", "2002:a9fe:a9fe::1",
+		"::ffff:127.0.0.1", "::ffff:169.254.169.254", "64:ff9b::a9fe:a9fe", "::1", "fe80::1"} {
+		if !NeverAllowed(netip.MustParseAddr(s)) {
+			t.Errorf("%s must never be allowed", s)
+		}
+	}
+	if NeverAllowed(netip.MustParseAddr("2606:4700::1111")) {
+		t.Error("public IPv6 must not be blocked")
+	}
+}

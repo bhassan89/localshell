@@ -58,7 +58,15 @@ func (s *Store) Check(path string) (changed bool, hash string, err error) {
 }
 
 func (s *Store) hash(path string) (string, error) {
-	fi, err := os.Stat(path)
+	// Open first and stat the open file, so the cache key and the hashed
+	// bytes always describe the same file even if the path is swapped
+	// between the two steps.
+	f, err := os.Open(path)
+	if err != nil {
+		return "", err
+	}
+	defer f.Close()
+	fi, err := f.Stat()
 	if err != nil {
 		return "", err
 	}
@@ -73,11 +81,6 @@ func (s *Store) hash(path string) (string, error) {
 	if ok && e.key == key {
 		return e.hash, nil
 	}
-	f, err := os.Open(path)
-	if err != nil {
-		return "", err
-	}
-	defer f.Close()
 	d := sha256.New()
 	if _, err := io.Copy(d, f); err != nil {
 		return "", err

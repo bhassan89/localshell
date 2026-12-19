@@ -333,7 +333,13 @@ func cleanHostname(h string) (string, error) {
 	if h == "" || len(h) > 253 {
 		return "", fmt.Errorf("invalid host %q", h)
 	}
-	for _, l := range strings.Split(h, ".") {
+	labels := strings.Split(h, ".")
+	// A numeric last label is never a real TLD; it is an IPv4 spelling such
+	// as 2130706433, 127.1 or 0x7f.1 that resolvers may expand.
+	if last := labels[len(labels)-1]; last != "" && strings.Trim(last, "0123456789") == "" || strings.HasPrefix(last, "0x") {
+		return "", fmt.Errorf("invalid host %q", h)
+	}
+	for _, l := range labels {
 		if l == "" || len(l) > 63 {
 			return "", fmt.Errorf("invalid host %q", h)
 		}

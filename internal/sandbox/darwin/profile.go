@@ -64,12 +64,55 @@ type Plan struct {
 	ReadWrite []Resolved
 	// Skipped lists paths that do not exist here (OpenShell skips them too).
 	Skipped []string
+	// Protected are real paths the command may never write, even when they
+	// lie inside a read_write path: the policy file (which is hot-reloaded)
+	// and the audit log. Each is denied after the allow rules, so it wins.
+	Protected []string
+}
+
+// ProtectedPaths returns the real path of each existing file and of every
+// directory above it. Denying writes to the directory entries as well stops
+// the command from renaming a parent aside and putting its own file in place.
+func ProtectedPaths(files ...string) ([]string, error) {
+	var out []string
+	for _, f := range files {
+		if f == "" {
+			continue
+		}
+		real, err := filepath.EvalSymlinks(f)
+		if err != nil {
+			return nil, err
+		}
+		if real, err = filepath.Abs(real); err != nil {
+			return nil, err
+		}
+		if hasControl(real) {
+			return nil, fmt.Errorf("path %q contains control characters", real)
+		}
+		for p := real; ; p = filepath.Dir(p) {
+			out = append(out, p)
+			if p == "/" || p == "." {
+				break
+			}
+		}
+	}
+	return uniq(out), nil
+}
+
+func hasControl(s string) bool {
+	for _, r := range s {
+		if r < 0x20 || r == 0x7f {
+			return true
+		}
+	}
+	return false
 }
 
 // NewPlan resolves the effective filesystem access. Like OpenShell it skips
 // missing paths and fails when none of the listed paths can be applied.
 func NewPlan(fs policy.EffectiveFS, workdir string) (Plan, error) {
 	var p Plan
+	var bad []string
 	resolve := func(list []string) []Resolved {
 		var out []Resolved
 		for _, s := range list {
@@ -78,12 +121,19 @@ func NewPlan(fs policy.EffectiveFS, workdir string) (Plan, error) {
 				p.Skipped = append(p.Skipped, s)
 				continue
 			}
+			if hasControl(real) || hasControl(s) {
+				bad = append(bad, s)
+				continue
+			}
 			out = append(out, Resolved{Listed: s, Real: real})
 		}
 		return out
 	}
 	p.ReadOnly = resolve(fs.ReadOnly)
 	p.ReadWrite = resolve(fs.ReadWrite)
+	if len(bad) > 0 {
+		return p, fmt.Errorf("filesystem paths with control characters are refused: %q", bad)
+	}
 	if len(fs.ReadOnly)+len(fs.ReadWrite) > 0 && len(p.ReadOnly)+len(p.ReadWrite) == 0 {
 		return p, fmt.Errorf("none of the filesystem paths in the policy exist on this machine: %s", strings.Join(p.Skipped, " "))
 	}
@@ -134,6 +184,9 @@ func Profile(p Plan, proxyPort int) string {
 	w(")")
 	w("(allow file-ioctl (regex #\"^/dev/ttys[0-9]+$\"))")
 	w("(allow file-read* file-write* (regex #\"^/dev/ttys[0-9]+$\"))")
+	for _, s := range uniq(p.Protected) {
+		w("(deny file-write* (literal %s))", quote(s))
+	}
 	w("(allow network-outbound (remote ip \"localhost:%d\"))", proxyPort)
 	return b.String()
 }

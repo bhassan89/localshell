@@ -25,6 +25,11 @@ func run(o runOpts, stdin io.Reader, stdout, stderr io.Writer) (int, error) {
 	for _, p := range plan.Skipped {
 		fmt.Fprintf(stderr, "localshell: skipping %s (not present on this machine)\n", p)
 	}
+	prot, err := darwin.ProtectedPaths(o.policyPath, o.auditLog)
+	if err != nil {
+		return 0, fmt.Errorf("protecting policy and audit files: %w", err)
+	}
+	plan.Protected = prot
 	profile := darwin.Profile(plan, int(s.proxy.Addr().Port()))
 	cmd, err := darwin.Command(profile, o.argv, proxyEnv(os.Environ(), int(s.proxy.Addr().Port())))
 	if err != nil {

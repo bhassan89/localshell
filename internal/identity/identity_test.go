@@ -84,3 +84,15 @@ func TestLookupErrorsDeny(t *testing.T) {
 		t.Fatal("missing parent must be an error")
 	}
 }
+
+func TestSoleOwner(t *testing.T) {
+	if pid, err := soleOwner([]int{7, 7}); err != nil || pid != 7 {
+		t.Fatalf("got %d %v", pid, err)
+	}
+	if _, err := soleOwner([]int{7, 9}); err == nil {
+		t.Fatal("a socket held by two processes must not be attributed to either")
+	}
+	if _, err := soleOwner(nil); err == nil {
+		t.Fatal("no holder must be an error")
+	}
+}
