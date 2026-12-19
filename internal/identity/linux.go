@@ -81,4 +81,3 @@ func (l *Linux) SocketOwner(client, server netip.AddrPort) (int, error) {
 	}
 	return 0, fmt.Errorf("no process holds socket inode %s", inode)
 }
-

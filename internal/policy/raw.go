@@ -68,13 +68,13 @@ type rawEndpoint struct {
 	ForwardTraceContext yBool     `yaml:"forward_trace_context"`
 
 	// Credential fields.
-	CredentialBinding           yaml.Node `yaml:"credential_binding"`
-	RequestBodyCredentialRewrite yBool    `yaml:"request_body_credential_rewrite"`
-	WebsocketCredentialRewrite  yBool     `yaml:"websocket_credential_rewrite"`
-	AllowUninspectedCredentials yBool     `yaml:"allow_uninspected_credentials"`
-	CredentialSigning           yStr      `yaml:"credential_signing"`
-	SigningService              yStr      `yaml:"signing_service"`
-	SigningRegion               yStr      `yaml:"signing_region"`
+	CredentialBinding            yaml.Node `yaml:"credential_binding"`
+	RequestBodyCredentialRewrite yBool     `yaml:"request_body_credential_rewrite"`
+	WebsocketCredentialRewrite   yBool     `yaml:"websocket_credential_rewrite"`
+	AllowUninspectedCredentials  yBool     `yaml:"allow_uninspected_credentials"`
+	CredentialSigning            yStr      `yaml:"credential_signing"`
+	SigningService               yStr      `yaml:"signing_service"`
+	SigningRegion                yStr      `yaml:"signing_region"`
 
 	// Protocol options.
 	PersistedQueries        yStr      `yaml:"persisted_queries"`
