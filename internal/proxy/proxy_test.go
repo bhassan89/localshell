@@ -346,3 +346,32 @@ func TestBadRequests(t *testing.T) {
 		}
 	}
 }
+
+// RFC 7230: for an absolute-form request the Host header is ignored; the
+// upstream must see the host that policy checked.
+func TestPlainHTTPHostHeaderCannotDifferFromTarget(t *testing.T) {
+	e := newEnv(t, "/usr/bin/curl")
+	c := e.dialProxy(t)
+	fmt.Fprint(c, "GET http://web.test.example/x HTTP/1.1\r\nHost: evil.example\r\n\r\n")
+	resp, err := http.ReadResponse(bufio.NewReader(c), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, _ := io.ReadAll(resp.Body)
+	if resp.StatusCode != 200 || !strings.HasSuffix(string(b), "host web.test.example") {
+		t.Fatalf("status %d body %q", resp.StatusCode, b)
+	}
+}
+
+func TestNumericHostnamesRejected(t *testing.T) {
+	for _, h := range []string{"2130706433", "0x7f.1", "127.1", "0177.0.0.1", "a.b.123", "a.0x7f"} {
+		if got, err := cleanHostname(h); err == nil {
+			t.Errorf("cleanHostname(%q) = %q, want error", h, got)
+		}
+	}
+	for _, h := range []string{"example.com", "a.b1", "1password.com", "x.test.example."} {
+		if _, err := cleanHostname(h); err != nil {
+			t.Errorf("cleanHostname(%q): %v", h, err)
+		}
+	}
+}
