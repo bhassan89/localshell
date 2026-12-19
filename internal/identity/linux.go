@@ -63,6 +63,7 @@ func (l *Linux) SocketOwner(client, server netip.AddrPort) (int, error) {
 	if err != nil {
 		return 0, err
 	}
+	var holders []int
 	for _, d := range pids {
 		pid, err := strconv.Atoi(d.Name())
 		if err != nil {
@@ -75,9 +76,13 @@ func (l *Linux) SocketOwner(client, server netip.AddrPort) (int, error) {
 		}
 		for _, fd := range fds {
 			if link, err := os.Readlink(filepath.Join(fdDir, fd.Name())); err == nil && link == target {
-				return pid, nil
+				holders = append(holders, pid)
+				break
 			}
 		}
 	}
-	return 0, fmt.Errorf("no process holds socket inode %s", inode)
+	if len(holders) == 0 {
+		return 0, fmt.Errorf("no process holds socket inode %s", inode)
+	}
+	return soleOwner(holders)
 }

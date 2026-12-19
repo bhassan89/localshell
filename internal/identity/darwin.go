@@ -75,6 +75,7 @@ func (Darwin) SocketOwner(client, server netip.AddrPort) (int, error) {
 func parseLsof(out []byte, client, server netip.AddrPort) (int, error) {
 	want := client.String() + "->" + server.String()
 	pid := 0
+	var holders []int
 	sc := bufio.NewScanner(bytes.NewReader(out))
 	for sc.Scan() {
 		line := sc.Text()
@@ -82,8 +83,11 @@ func parseLsof(out []byte, client, server netip.AddrPort) (int, error) {
 		case strings.HasPrefix(line, "p"):
 			pid, _ = strconv.Atoi(line[1:])
 		case strings.HasPrefix(line, "n") && line[1:] == want && pid > 0:
-			return pid, nil
+			holders = append(holders, pid)
 		}
 	}
-	return 0, fmt.Errorf("no process holds %s", want)
+	if len(holders) == 0 {
+		return 0, fmt.Errorf("no process holds %s", want)
+	}
+	return soleOwner(holders)
 }

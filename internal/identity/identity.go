@@ -67,3 +67,20 @@ func (r *Resolver) Lookup(client, server netip.AddrPort) ([]Process, error) {
 		}
 	}
 }
+
+// soleOwner picks the owner out of every process found holding a socket. A
+// socket shared by several processes (inherited across fork, passed over a
+// unix socket) cannot be attributed to one of them, and the first match could
+// be a helper with a more permissive identity than the process that writes
+// to it, so it is refused.
+func soleOwner(pids []int) (int, error) {
+	if len(pids) == 0 {
+		return 0, fmt.Errorf("no process holds the socket")
+	}
+	for _, p := range pids[1:] {
+		if p != pids[0] {
+			return 0, fmt.Errorf("socket is held by more than one process (%d and %d)", pids[0], p)
+		}
+	}
+	return pids[0], nil
+}

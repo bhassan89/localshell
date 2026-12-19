@@ -82,3 +82,12 @@ func TestDarwinExeResolvesSymlinks(t *testing.T) {
 		t.Fatalf("kernel path %q is not a real path (%q)", exe, real)
 	}
 }
+
+func TestParseLsofSharedSocketRejected(t *testing.T) {
+	out := []byte("p100\nf4\nn127.0.0.1:5001->127.0.0.1:4000\np300\nf4\nn127.0.0.1:5001->127.0.0.1:4000\n")
+	client := netip.MustParseAddrPort("127.0.0.1:5001")
+	server := netip.MustParseAddrPort("127.0.0.1:4000")
+	if _, err := parseLsof(out, client, server); err == nil {
+		t.Fatal("want error when two processes hold the socket")
+	}
+}
