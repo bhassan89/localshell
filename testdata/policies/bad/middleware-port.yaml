@@ -1,0 +1,7 @@
+# want: must not include a port
+version: 1
+network_middlewares:
+  redact:
+    middleware: openshell/regex
+    endpoints:
+      include: ["api.example.com:443"]

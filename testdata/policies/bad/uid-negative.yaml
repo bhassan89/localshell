@@ -1,0 +1,4 @@
+# want: "sandbox" or a numeric id
+version: 1
+process:
+  run_as_user: "-1"

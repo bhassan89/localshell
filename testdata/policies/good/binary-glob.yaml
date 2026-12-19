@@ -1,0 +1,6 @@
+version: 1
+network_policies:
+  r:
+    name: display-name
+    endpoints: [{host: api.example.com, port: 443, tls: skip}]
+    binaries: [{path: "/usr/lib/jvm/*/bin/java"}, {path: "/opt/**/node"}, {path: "/usr/bin/python3.1[0-9]"}]

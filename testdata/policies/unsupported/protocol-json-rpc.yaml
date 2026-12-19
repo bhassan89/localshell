@@ -1,0 +1,9 @@
+# field: protocol: json-rpc
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: keep.example.com, port: 443, tls: skip}
+      - {host: a.example.com, port: 443, protocol: json-rpc, rules: [{allow: {method: reports.search}}]}
+    binaries:
+      - path: /usr/bin/curl

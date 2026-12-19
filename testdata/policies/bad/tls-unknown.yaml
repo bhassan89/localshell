@@ -1,0 +1,8 @@
+# want: only accepted value is skip
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: a.example.com, port: 443, tls: terminate}
+    binaries:
+      - path: /usr/bin/curl

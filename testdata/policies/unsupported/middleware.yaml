@@ -1,0 +1,21 @@
+# field: network_middlewares.redact
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: keep.example.com, port: 443, tls: skip}
+      - {host: api.example.com, port: 443, tls: skip}
+      - {host: "*.cdn.example.net", port: 443, tls: skip}
+      - {host: skip.example.com, port: 443, tls: skip}
+    binaries:
+      - path: /usr/bin/curl
+network_middlewares:
+  redact:
+    middleware: openshell/regex
+    order: 10
+    config:
+      mode: redact
+    on_error: fail_closed
+    endpoints:
+      include: ["*.example.com"]
+      exclude: [keep.example.com]

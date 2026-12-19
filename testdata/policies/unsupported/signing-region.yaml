@@ -1,0 +1,9 @@
+# field: signing_region
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: keep.example.com, port: 443, tls: skip}
+      - {host: a.example.com, port: 443, signing_region: eu-west-1}
+    binaries:
+      - path: /usr/bin/curl

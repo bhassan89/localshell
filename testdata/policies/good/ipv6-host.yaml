@@ -1,0 +1,7 @@
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: "2001:db8::1", port: 443, protocol: tcp}
+    binaries:
+      - path: /usr/bin/curl

@@ -1,0 +1,8 @@
+# want: out of range
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: api.example.com, port: 70000}
+    binaries:
+      - path: /usr/bin/curl

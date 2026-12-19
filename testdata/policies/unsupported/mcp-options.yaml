@@ -1,0 +1,9 @@
+# field: mcp
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: keep.example.com, port: 443, tls: skip}
+      - {host: a.example.com, port: 443, protocol: mcp, mcp: {versions: ["2025-11-25"]}, rules: [{allow: {method: initialize}}]}
+    binaries:
+      - path: /usr/bin/curl

@@ -1,0 +1,10 @@
+version: 1
+network_policies:
+  a:
+    endpoints: &eps
+      - {host: api.example.com, port: 443, tls: skip}
+    binaries: &bins
+      - path: /usr/bin/curl
+  b:
+    endpoints: *eps
+    binaries: *bins

@@ -1,0 +1,6 @@
+# want: reserved for provider rules
+version: 1
+network_policies:
+  _provider_github:
+    endpoints: [{host: api.github.com, port: 443}]
+    binaries: [{path: /usr/bin/gh}]

@@ -1,0 +1,4 @@
+# want: null is not allowed
+version: 1
+network_policies:
+  r: ~

@@ -1,0 +1,8 @@
+# want: at least three labels
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: "*.com", port: 443}
+    binaries:
+      - path: /usr/bin/curl

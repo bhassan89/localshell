@@ -1,0 +1,7 @@
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {port: 5432, allowed_ips: [10.20.0.0/16]}
+    binaries:
+      - path: /usr/bin/curl

@@ -1,0 +1,9 @@
+# field: json_rpc
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: keep.example.com, port: 443, tls: skip}
+      - {host: a.example.com, port: 443, protocol: json-rpc, json_rpc: {max_body_bytes: 1024}, rules: [{allow: {method: x}}]}
+    binaries:
+      - path: /usr/bin/curl

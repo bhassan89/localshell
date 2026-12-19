@@ -1,0 +1,8 @@
+# want: duplicate key "method"
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: api.example.com, port: 443, protocol: rest, rules: [{allow: {method: GET, method: POST, path: /}}]}
+    binaries:
+      - path: /usr/bin/curl

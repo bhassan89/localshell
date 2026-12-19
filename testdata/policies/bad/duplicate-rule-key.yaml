@@ -1,0 +1,5 @@
+# want: duplicate key "a"
+version: 1
+network_policies:
+  a: {}
+  a: {}

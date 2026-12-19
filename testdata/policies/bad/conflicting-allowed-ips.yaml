@@ -1,0 +1,9 @@
+# want: must use the same tls, allowed_ips and protocol
+version: 1
+network_policies:
+  a:
+    endpoints: [{host: db.example.com, port: 5432, protocol: tcp, allowed_ips: [10.0.0.0/8]}]
+    binaries: [{path: /usr/bin/psql}]
+  b:
+    endpoints: [{host: db.example.com, port: 5432, protocol: tcp}]
+    binaries: [{path: /usr/bin/pg_dump}]

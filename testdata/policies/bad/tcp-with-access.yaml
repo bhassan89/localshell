@@ -1,0 +1,8 @@
+# want: accepts no request fields
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: a.example.com, port: 443, protocol: tcp, access: full}
+    binaries:
+      - path: /usr/bin/curl

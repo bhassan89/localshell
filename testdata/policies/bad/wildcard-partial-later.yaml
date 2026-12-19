@@ -1,0 +1,8 @@
+# want: must be a whole label
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: "api.ex*.example.com", port: 443}
+    binaries:
+      - path: /usr/bin/curl

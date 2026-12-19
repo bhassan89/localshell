@@ -1,0 +1,8 @@
+# want: contains
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: "api.exa mple.com", port: 443}
+    binaries:
+      - path: /usr/bin/curl
