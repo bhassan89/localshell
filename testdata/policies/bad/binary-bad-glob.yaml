@@ -1,0 +1,6 @@
+# want: invalid glob
+version: 1
+network_policies:
+  r:
+    endpoints: [{host: a.example.com, port: 443}]
+    binaries: [{path: "/usr/bin/[a"}]

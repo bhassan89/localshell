@@ -1,0 +1,4 @@
+# want: root is not allowed
+version: 1
+process:
+  run_as_user: "0"

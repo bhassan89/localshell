@@ -1,0 +1,3 @@
+# want: unknown field "network_policy"
+version: 1
+network_policy: {}

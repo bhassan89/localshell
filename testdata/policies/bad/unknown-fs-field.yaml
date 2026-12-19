@@ -1,0 +1,4 @@
+# want: unknown field "readonly"
+version: 1
+filesystem_policy:
+  readonly: [/usr]

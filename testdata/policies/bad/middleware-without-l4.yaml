@@ -1,0 +1,7 @@
+# want: network_middlewares are not supported
+version: 1
+network_middlewares:
+  redact:
+    middleware: openshell/regex
+    endpoints:
+      include: ["*.example.com"]

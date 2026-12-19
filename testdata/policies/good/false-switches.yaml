@@ -1,0 +1,7 @@
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: api.example.com, port: 443, tls: skip, allow_encoded_slash: false, forward_request_id: false}
+    binaries:
+      - path: /usr/bin/curl

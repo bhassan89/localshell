@@ -1,0 +1,8 @@
+# want: protocol: tcp requires a host
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {port: 5432, protocol: tcp, allowed_ips: [10.0.0.0/8]}
+    binaries:
+      - path: /usr/bin/curl

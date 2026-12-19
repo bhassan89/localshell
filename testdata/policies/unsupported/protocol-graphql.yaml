@@ -1,0 +1,9 @@
+# field: protocol: graphql
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: keep.example.com, port: 443, tls: skip}
+      - {host: a.example.com, port: 443, protocol: graphql, access: read-only}
+    binaries:
+      - path: /usr/bin/curl

@@ -1,0 +1,9 @@
+# want: already used
+version: 1
+network_middlewares:
+  a:
+    middleware: openshell/regex
+    endpoints: {include: [a.example.com]}
+  b:
+    middleware: openshell/regex
+    endpoints: {include: [b.example.com]}

@@ -1,0 +1,8 @@
+# want: must set allowed_ips
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {port: 443}
+    binaries:
+      - path: /usr/bin/curl

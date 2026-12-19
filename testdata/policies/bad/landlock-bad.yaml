@@ -1,0 +1,4 @@
+# want: best_effort or hard_requirement
+version: 1
+landlock:
+  compatibility: strict

@@ -1,0 +1,24 @@
+# Rules from OpenShell's Network Rules page
+# (docs/how-it-works/policies/network-rules.mdx, github.com/ai-openshell/openshell):
+# "Rule Structure" and "Allow Native TCP", combined into one complete policy.
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+version: 1
+
+network_policies:
+  example_api:
+    endpoints:
+      - host: api.example.com
+        port: 443
+      - host: uploads.example.com
+        port: 443
+    binaries:
+      - path: /usr/bin/curl
+      - path: /usr/bin/wget
+  postgres:
+    endpoints:
+      - host: db.internal.example
+        port: 5432
+        protocol: tcp
+    binaries:
+      - path: /usr/lib/postgresql/*/bin/psql

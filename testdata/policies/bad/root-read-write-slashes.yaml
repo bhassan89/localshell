@@ -1,0 +1,4 @@
+# want: cannot contain /
+version: 1
+filesystem_policy:
+  read_write: ["//"]

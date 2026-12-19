@@ -1,0 +1,3 @@
+version: 1
+network_policies: {}
+network_middlewares: {}

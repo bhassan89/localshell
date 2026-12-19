@@ -1,0 +1,8 @@
+# want: not both
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: api.example.com, port: 443, ports: [443]}
+    binaries:
+      - path: /usr/bin/curl

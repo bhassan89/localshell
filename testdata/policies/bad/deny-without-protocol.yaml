@@ -1,0 +1,8 @@
+# want: deny_rules require protocol
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: a.example.com, port: 443, deny_rules: [{method: GET, path: /}]}
+    binaries:
+      - path: /usr/bin/curl

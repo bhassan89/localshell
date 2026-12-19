@@ -1,0 +1,8 @@
+# want: must be rest, websocket
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: a.example.com, port: 443, protocol: http}
+    binaries:
+      - path: /usr/bin/curl

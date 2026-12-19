@@ -1,0 +1,8 @@
+# want: requires signing_service
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: bedrock.us-east-1.amazonaws.com, port: 443, protocol: rest, access: full, credential_signing: sigv4}
+    binaries:
+      - path: /usr/bin/curl

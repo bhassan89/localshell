@@ -1,0 +1,4 @@
+# want: expected a string
+version: 1
+process:
+  run_as_user: 1500

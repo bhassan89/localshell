@@ -1,0 +1,7 @@
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: db.internal.example, port: 5432, protocol: tcp, allowed_ips: [10.0.0.5]}
+    binaries:
+      - path: /usr/bin/curl

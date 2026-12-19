@@ -1,0 +1,7 @@
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: "api.*.example.com", port: 443, tls: skip}
+    binaries:
+      - path: /usr/bin/curl

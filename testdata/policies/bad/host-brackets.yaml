@@ -1,0 +1,8 @@
+# want: must not use brackets
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: "[2001:db8::1]", port: 443}
+    binaries:
+      - path: /usr/bin/curl

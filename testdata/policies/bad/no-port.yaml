@@ -1,0 +1,8 @@
+# want: port or ports is required
+version: 1
+network_policies:
+  r:
+    endpoints:
+      - {host: api.example.com}
+    binaries:
+      - path: /usr/bin/curl
