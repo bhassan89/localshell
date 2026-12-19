@@ -12,7 +12,8 @@ var neverAllowed = []netip.Prefix{
 	netip.MustParsePrefix("169.254.0.0/16"),
 	netip.MustParsePrefix("fe80::/10"),
 	netip.MustParsePrefix("0.0.0.0/8"),
-	netip.MustParsePrefix("::/128"),
+	netip.MustParsePrefix("::/96"),     // unspecified and deprecated IPv4-compatible (::127.0.0.1)
+	netip.MustParsePrefix("2002::/16"), // 6to4: embeds an IPv4 address that can be loopback or metadata
 	netip.MustParsePrefix("224.0.0.0/4"),
 	netip.MustParsePrefix("255.255.255.255/32"),
 	netip.MustParsePrefix("ff00::/8"),
